@@ -1,0 +1,29 @@
+# pv-nfs.yaml
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: maven-cache-pv
+  namespace: jenkins-agents
+spec:
+  capacity:
+    storage: 10Gi
+  accessModes:
+    - ReadWriteMany
+  nfs:
+    server: 192.168.1.120
+    path: /opt/kubernetes-nfs/maven-cache
+  persistentVolumeReclaimPolicy: Retain
+---
+# pvc-nfs.yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: maven-cache-pvc
+  namespace: jenkins-agents
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 10Gi
+  volumeName: maven-cache-pv
